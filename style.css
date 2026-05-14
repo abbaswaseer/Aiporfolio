@@ -1,0 +1,444 @@
+/* =========================
+   Global Variables
+========================= */
+:root {
+  --bg-color: #f4f4f2;
+  --text-color: #111111;
+  --muted-color: #6f6f6f;
+  --border-color: #d8d8d5;
+  --white-color: #ffffff;
+
+  --font-main: "Manrope", sans-serif;
+}
+
+/* =========================
+   Reset CSS
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  overflow-x: hidden;
+}
+
+/* =========================
+   Page Animation
+========================= */
+.page-wrapper {
+  min-height: 100vh;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.page-wrapper.loaded {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================
+   Header
+========================= */
+.header {
+  width: 100%;
+  height: 80px;
+  padding: 0 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+
+  background-color: rgba(244, 244, 242, 0.8);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(216, 216, 213, 0.6);
+}
+
+.logo {
+  text-decoration: none;
+  color: var(--text-color);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -1px;
+
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--text-color);
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: all 0.3s ease;
+}
+
+.logo:hover {
+  background-color: var(--text-color);
+  color: var(--white-color);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--text-color);
+  font-size: 14px;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-link::after {
+  content: "";
+  width: 0;
+  height: 1px;
+  background-color: var(--text-color);
+
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+.book-call {
+  text-decoration: none;
+  color: var(--text-color);
+  font-size: 14px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--text-color);
+  padding-bottom: 3px;
+  transition: opacity 0.3s ease;
+}
+
+.book-call:hover {
+  opacity: 0.6;
+}
+
+/* =========================
+   Side Text
+========================= */
+.side-label {
+  position: fixed;
+  left: 42px;
+  top: 190px;
+  z-index: 50;
+
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+
+  font-size: 13px;
+  color: var(--muted-color);
+}
+
+.side-label::after {
+  content: "";
+  width: 1px;
+  height: 150px;
+  background-color: var(--border-color);
+
+  position: absolute;
+  left: 50%;
+  top: 120px;
+}
+
+.side-year {
+  position: fixed;
+  left: 42px;
+  bottom: 60px;
+  z-index: 50;
+
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+
+  font-size: 13px;
+  color: var(--muted-color);
+}
+
+/* =========================
+   Hero Section
+========================= */
+.hero {
+  min-height: 100vh;
+  padding: 120px 70px 40px 120px;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+
+  position: relative;
+}
+
+.hero-content {
+  height: calc(100vh - 160px);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* =========================
+   Stats
+========================= */
+.stats {
+  display: flex;
+  gap: 54px;
+  margin-top: 60px;
+}
+
+.stat-box h3 {
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 400;
+  letter-spacing: -2px;
+}
+
+.stat-box p {
+  font-size: 13px;
+  color: var(--muted-color);
+  margin-top: 4px;
+}
+
+/* =========================
+   Intro Text
+========================= */
+.intro h1 {
+  font-size: clamp(90px, 17vw, 230px);
+  font-weight: 300;
+  letter-spacing: -12px;
+  line-height: 0.85;
+}
+
+.intro p {
+  margin-top: 20px;
+  font-size: clamp(14px, 1.5vw, 18px);
+  color: var(--text-color);
+}
+
+.intro p span {
+  font-weight: 700;
+}
+
+/* =========================
+   Scroll Down
+========================= */
+.scroll-down {
+  text-decoration: none;
+  color: var(--text-color);
+  font-size: 14px;
+  width: fit-content;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.scroll-down:hover {
+  transform: translateY(5px);
+  opacity: 0.6;
+}
+
+/* =========================
+   Hero Image
+========================= */
+.hero-image {
+  height: calc(100vh - 120px);
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-image::before {
+  content: "";
+  width: 75%;
+  height: 75%;
+  border-radius: 50%;
+  background-color: #e4e4e1;
+
+  position: absolute;
+  bottom: 30px;
+  right: 8%;
+  z-index: 1;
+}
+
+.hero-image img {
+  width: min(85%, 620px);
+  height: auto;
+  position: relative;
+  z-index: 2;
+
+  filter: grayscale(100%);
+  object-fit: cover;
+
+  transform: translateY(20px);
+}
+
+/* =========================
+   Content Sections
+========================= */
+.content-section {
+  min-height: 70vh;
+  padding: 120px 12%;
+  border-top: 1px solid var(--border-color);
+}
+
+.content-section h2 {
+  font-size: clamp(44px, 8vw, 110px);
+  font-weight: 300;
+  letter-spacing: -4px;
+  margin-bottom: 28px;
+}
+
+.content-section p {
+  max-width: 700px;
+  font-size: 20px;
+  line-height: 1.7;
+  color: var(--muted-color);
+}
+
+/* =========================
+   Responsive Design
+========================= */
+@media (max-width: 992px) {
+  .header {
+    padding: 0 28px;
+  }
+
+  .navbar {
+    gap: 20px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 130px 40px 60px 80px;
+  }
+
+  .hero-content {
+    height: auto;
+    gap: 80px;
+  }
+
+  .hero-image {
+    height: auto;
+    min-height: 500px;
+  }
+
+  .hero-image img {
+    width: min(80%, 500px);
+  }
+
+  .side-label,
+  .side-year {
+    left: 25px;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    height: auto;
+    padding: 22px;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .navbar {
+    width: 100%;
+    order: 3;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .nav-link {
+    font-size: 13px;
+  }
+
+  .book-call {
+    font-size: 13px;
+  }
+
+  .hero {
+    padding: 160px 24px 60px 24px;
+  }
+
+  .stats {
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+  }
+
+  .intro h1 {
+    letter-spacing: -6px;
+  }
+
+  .hero-image {
+    min-height: 420px;
+  }
+
+  .hero-image::before {
+    width: 85%;
+    height: 65%;
+    right: 7%;
+  }
+
+  .side-label,
+  .side-year {
+    display: none;
+  }
+
+  .content-section {
+    padding: 90px 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .stats {
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .intro h1 {
+    font-size: clamp(76px, 28vw, 120px);
+  }
+
+  .intro p {
+    line-height: 1.6;
+  }
+
+  .hero-image {
+    min-height: 360px;
+  }
+
+  .hero-image img {
+    width: 95%;
+  }
+}
